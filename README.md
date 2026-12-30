@@ -34,7 +34,7 @@ npm run start     # Serve the production build
 
 Set these in `.env.local` for local development and in Vercel Environment Variables before deploying. Never commit secret values.
 
-- `CONTACT_EMAIL` (**required**) — Email address displayed in the Contact section and used as the recipient for contact form submissions. If unset or invalid, the build logs a warning and the page renders a clearly marked placeholder instead of a `mailto:` link.
+- `CONTACT_EMAIL` (**optional**) — Overrides the default public email configured in `src/config/site.ts` (displayed in the Contact section and used as the recipient for contact form submissions).
 - `RESEND_API_KEY` (**required**) — Server-only Resend API key used by `POST /api/contact`.
 - `RESEND_FROM_EMAIL` (**optional**) — Custom `From` header for contact emails (for example, `Portfolio <hi@yourdomain.com>`). Defaults to `Portfolio Contact <onboarding@resend.dev>`. **Important:** Resend's `onboarding@resend.dev` sender only delivers to your own Resend account email address. To use a custom sender or deliver reliably to a different inbox, verify a domain in Resend and set `RESEND_FROM_EMAIL`.
 - `NEXT_PUBLIC_SITE_URL` (**optional**) — Canonical public URL (for example, your Vercel deployment URL) used for `metadataBase` and Open Graph / social preview metadata. Defaults to `http://localhost:3000`.

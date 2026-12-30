@@ -1,6 +1,6 @@
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export const CONTACT_EMAIL_PLACEHOLDER = "[PLACEHOLDER: YOUR_EMAIL@EXAMPLE.COM]";
+export const DEFAULT_CONTACT_EMAIL = "bajentingjanurr@gmail.com";
 
 // Resend's onboarding sender only delivers to the Resend account owner's email.
 // To send from a custom address or reliably deliver to another inbox, verify a
@@ -27,18 +27,20 @@ let warnedMissingContactEmail = false;
 export function getContactEmail(): { email: string; isConfigured: boolean } {
   const envEmail = process.env.CONTACT_EMAIL?.trim();
 
-  if (envEmail && EMAIL_REGEX.test(envEmail)) {
-    return { email: envEmail, isConfigured: true };
+  if (envEmail) {
+    if (EMAIL_REGEX.test(envEmail)) {
+      return { email: envEmail, isConfigured: true };
+    }
+
+    if (!warnedMissingContactEmail) {
+      warnedMissingContactEmail = true;
+      console.warn(
+        "[portfolio] WARNING: CONTACT_EMAIL is set but invalid. Falling back to DEFAULT_CONTACT_EMAIL."
+      );
+    }
   }
 
-  if (!warnedMissingContactEmail) {
-    warnedMissingContactEmail = true;
-    console.warn(
-      "[portfolio] WARNING: CONTACT_EMAIL is not set or invalid. Rendering placeholder fallback instead of a mailto link. Set CONTACT_EMAIL in .env.local and Vercel Environment Variables before deploying."
-    );
-  }
-
-  return { email: CONTACT_EMAIL_PLACEHOLDER, isConfigured: false };
+  return { email: DEFAULT_CONTACT_EMAIL, isConfigured: true };
 }
 
 export function getResendFromAddress(): string {
