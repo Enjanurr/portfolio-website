@@ -9,8 +9,8 @@ export default function CaseStudySection() {
   return (
     <section id="case-study" className="border-t border-white/10">
       <div className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-          01 — featured case study
+        <h2 className="font-mono text-sm font-medium tracking-wider text-zinc-400">
+          01 — Featured case study
         </h2>
 
         <div className="mt-6 overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/50">

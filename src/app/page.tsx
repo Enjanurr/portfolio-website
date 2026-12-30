@@ -153,8 +153,8 @@ export default function Home() {
         {/* Projects */}
         <section id="projects" className="border-t border-white/10">
           <div className="mx-auto max-w-5xl px-6 py-20">
-            <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-              02 — projects
+            <h2 className="font-mono text-sm font-medium tracking-wider text-zinc-400">
+              02 — Projects
             </h2>
 
             <p className="mt-3 max-w-xl text-sm font-normal leading-relaxed text-zinc-400">
@@ -173,8 +173,8 @@ export default function Home() {
         {/* How I Work */}
         <section id="how-i-work" className="border-t border-white/10">
           <div className="mx-auto max-w-5xl px-6 py-20">
-            <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-              03 — how i work
+            <h2 className="font-mono text-sm font-medium tracking-wider text-zinc-400">
+              03 — How I work
             </h2>
 
             <p className="mt-3 max-w-xl text-sm font-normal leading-relaxed text-zinc-400">
@@ -207,8 +207,8 @@ export default function Home() {
         <section id="about" className="border-t border-white/10">
           <div className="mx-auto grid max-w-5xl gap-10 px-6 py-20 md:grid-cols-2">
             <div>
-              <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-                04 — about
+              <h2 className="font-mono text-sm font-medium tracking-wider text-zinc-400">
+                04 — About
               </h2>
 
               <p className="mt-3 max-w-md text-sm font-normal leading-relaxed text-zinc-400">
@@ -242,8 +242,8 @@ export default function Home() {
         {/* Resume */}
         <section id="resume" className="border-t border-white/10">
           <div className="mx-auto max-w-5xl px-6 py-20">
-            <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-              05 — resume
+            <h2 className="font-mono text-sm font-medium tracking-wider text-zinc-400">
+              05 — Resume
             </h2>
 
             <div className="mt-3 flex flex-col gap-5 rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-6 md:flex-row md:items-center md:justify-between">
@@ -274,8 +274,8 @@ export default function Home() {
         {/* Contact */}
         <section id="contact" className="border-t border-white/10">
           <div className="mx-auto max-w-5xl px-6 py-20">
-            <h2 className="font-mono text-sm tracking-wider text-zinc-500">
-              06 — contact
+            <h2 className="font-mono text-sm font-medium tracking-wider text-zinc-400">
+              06 — Contact
             </h2>
 
             <p className="mt-3 max-w-xl text-sm font-normal leading-relaxed text-zinc-400">

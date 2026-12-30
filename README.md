@@ -73,7 +73,7 @@ portfolio-dark-mode/
     │   ├── CaseStudySection.tsx  Featured Pickle Court case study
     │   ├── ContactForm.tsx       Accessible contact form with spam checks
     │   ├── Navbar.tsx            Sticky nav matching section order + Escape close
-    │   └── ProjectCard.tsx       Project cards (no demo URLs; GitHub only when set)
+    │   └── ProjectCard.tsx       Project cards (GitHub/live demo links only when set)
     ├── config/
     │   └── site.ts           Single source of truth for site metadata & email env config
     └── data/

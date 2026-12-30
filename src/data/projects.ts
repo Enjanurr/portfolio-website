@@ -6,13 +6,34 @@ export interface Project {
   image: string;
   imageAlt: string;
   imageFit?: "cover" | "contain";
-  availabilityLabel: "Live demo on request" | "Runs locally";
+  availabilityLabel: "Live demo" | "Live demo on request" | "Runs locally";
+  // TODO: [PLACEHOLDER] Add your role and whether a project was solo or team if you want it displayed.
+  role?: string;
   githubUrl?: string;
   // TODO: Add a live URL here later when deployed; do not render while empty.
   liveUrl?: string;
+  liveNote?: string;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: "labtrace",
+    title: "LabTrace",
+    // INFERRED: Problem statement derived from provided LabTrace facts (access logs, equipment status, incident reports vs. manual logs/spreadsheets).
+    description:
+      "Tracks laboratory access logs, equipment status, and incident reports in one web app so lab records are not stuck in manual logs or spreadsheets.",
+    tags: ["Django", "Python", "PostgreSQL", "Supabase", "Render"],
+    image: "/labtrace.png",
+    imageAlt:
+      "LabTrace equipment inventory interface showing laboratory hardware assets, room assignments, and availability status",
+    availabilityLabel: "Live demo",
+    // TODO: [PLACEHOLDER] Add your role and whether LabTrace was a solo or team project — do not claim solo or team until filled in.
+    role: undefined,
+    // TODO: [PLACEHOLDER] Add GitHub repo URL if public/shareable.
+    githubUrl: undefined,
+    liveUrl: "https://labtrace.onrender.com/",
+    liveNote: "Free hosting: the first load may take a moment.",
+  },
   {
     id: "zenread",
     title: "ZenRead",
