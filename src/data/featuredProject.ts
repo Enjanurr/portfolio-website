@@ -1,6 +1,6 @@
-// TODO: Confirm the client's permission before publishing this case study.
+// TODO: Confirm the client's permission before publishing this featured project.
 
-export const PICKLE_COURT_CASE_STUDY = {
+export const FEATURED_PROJECT = {
   title: "Pickle Court",
   summary:
     "A pickleball court booking web app built for a real client who runs courts, supporting bookers (players), court owners, and admins.",

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 const LINKS = [
-  { id: "case-study", label: "Case Study" },
+  { id: "featured-project", label: "Featured Project" },
   { id: "projects", label: "Projects" },
   { id: "how-i-work", label: "How I Work" },
   { id: "about", label: "About" },

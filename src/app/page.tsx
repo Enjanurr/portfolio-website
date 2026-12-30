@@ -1,6 +1,6 @@
 import { AlertTriangle, FileText, Github, Linkedin, Mail } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import CaseStudySection from "@/components/CaseStudySection";
+import FeaturedProjectSection from "@/components/FeaturedProjectSection";
 import ProjectCard from "@/components/ProjectCard";
 import ContactForm from "@/components/ContactForm";
 import { PROJECTS } from "@/data/projects";
@@ -118,10 +118,10 @@ export default function Home() {
             </a>
 
             <a
-              href="#case-study"
+              href="#featured-project"
               className="inline-flex items-center rounded-md border border-zinc-700 px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors duration-200 hover:border-zinc-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/80 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
             >
-              View Case Study
+              View Featured Project
             </a>
 
             <a
@@ -147,8 +147,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Featured Case Study */}
-        <CaseStudySection />
+        {/* Featured Project */}
+        <FeaturedProjectSection />
 
         {/* Projects */}
         <section id="projects" className="border-t border-white/10">

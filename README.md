@@ -68,15 +68,15 @@ portfolio-dark-mode/
     │   ├── icon.svg          App icon
     │   ├── layout.tsx        Root layout, metadata, Open Graph & Twitter tags
     │   ├── opengraph-image.tsx Dynamic social preview image (next/og)
-    │   └── page.tsx          Hero, case study, projects, how I work, about, resume, contact
+    │   └── page.tsx          Hero, featured project, projects, how I work, about, resume, contact
     ├── components/
-    │   ├── CaseStudySection.tsx  Featured Pickle Court case study
+    │   ├── FeaturedProjectSection.tsx  Featured Pickle Court project
     │   ├── ContactForm.tsx       Accessible contact form with spam checks
     │   ├── Navbar.tsx            Sticky nav matching section order + Escape close
     │   └── ProjectCard.tsx       Project cards (GitHub/live demo links only when set)
     ├── config/
     │   └── site.ts           Single source of truth for site metadata & email env config
     └── data/
-        ├── caseStudy.ts      Pickle Court case study content & TODO placeholders
+        ├── featuredProject.ts      Pickle Court featured project content & TODO placeholders
         └── projects.ts       Project list with INFERRED comments for review
 ```
