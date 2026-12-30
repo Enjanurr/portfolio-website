@@ -1,25 +1,28 @@
 import Image from "next/image";
 import { Github } from "lucide-react";
-
-export interface Project {
-  id: string | number;
-  title: string;
-  description: string;
-  tags: string[];
-  image: string;
-  githubUrl: string;
-}
+import type { Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const isContain = project.imageFit === "contain";
+  const hasGithubUrl = Boolean(project.githubUrl?.trim());
+
   return (
-    <div className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/50 transition-all duration-200 hover:border-zinc-700 hover:shadow-[0_0_28px_-8px_rgba(16,185,129,0.35)]">
-      <div className="relative aspect-video w-full overflow-hidden border-b border-zinc-800/80">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/50 transition-all duration-200 hover:border-zinc-700 hover:shadow-[0_0_28px_-8px_rgba(16,185,129,0.35)]">
+      <div
+        className={`relative aspect-video w-full overflow-hidden border-b border-zinc-800/80 ${
+          isContain ? "bg-zinc-950 p-2" : ""
+        }`}
+      >
         <Image
           src={project.image}
-          alt={project.title}
+          alt={project.imageAlt}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+          className={
+            isContain
+              ? "object-contain p-2"
+              : "object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+          }
         />
       </div>
 
@@ -28,7 +31,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           {project.title}
         </h3>
 
-        <p className="line-clamp-3 text-sm font-normal leading-relaxed text-zinc-400">
+        <p className="text-sm font-normal leading-relaxed text-zinc-400">
           {project.description}
         </p>
 
@@ -43,18 +46,27 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="mt-auto pt-4">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 px-3 py-1.5 text-sm font-medium text-zinc-300 transition-colors duration-200 hover:border-zinc-500 hover:text-white"
-          >
-            <Github className="h-4 w-4" />
-            GitHub
-          </a>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
+          <span className="font-mono text-xs tracking-wider text-zinc-500">
+            {project.availabilityLabel}
+          </span>
+
+          <div className="flex items-center gap-2">
+            {hasGithubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 px-3 py-1.5 text-sm font-medium text-zinc-300 transition-colors duration-200 hover:border-zinc-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/80 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900"
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+            )}
+            {/* TODO: Add live URL link here when project.liveUrl is set and deployed. */}
+          </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
